@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Komposisi Fungsi - SMK Negeri 1 Woyla</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Crimson+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    .font-heading {
+      font-family: 'Poppins', sans-serif;
+    }
+    .font-body {
+      font-family: 'Crimson Pro', Georgia, serif;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+    }
+    .example-card {
+      border-left: 4px solid;
+      transition: all 0.3s ease;
+    }
+    .example-card:hover {
+      border-left-width: 6px;
+    }
+    .pulse-btn {
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-out;
+    }
+    .accordion-content.open {
+      max-height: 2000px;
+    }
+    .rotate-icon {
+      transition: transform 0.3s ease;
+    }
+    .rotate-icon.open {
+      transform: rotate(180deg);
+    }
+    .difficulty-easy { border-color: #10b981; background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); }
+    .difficulty-medium { border-color: #f59e0b; background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); }
+    .difficulty-hard { border-color: #ef4444; background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%); }
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    .floating-shapes {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+    }
+    .shape-1 {
+      width: 300px;
+      height: 300px;
+      top: -100px;
+      right: -100px;
+      background: #667eea;
+    }
+    .shape-2 {
+      width: 200px;
+      height: 200px;
+      bottom: -50px;
+      left: -50px;
+      background: #764ba2;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body">
+  <div id="app-wrapper" class="h-full w-full overflow-auto" style="background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);"><!-- Header -->
+   <header id="header-section" class="relative overflow-hidden" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);">
+    <div class="floating-shapes">
+     <div class="shape shape-1"></div>
+     <div class="shape shape-2"></div>
+    </div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 py-8 md:py-12">
+     <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+       <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-white/10 backdrop-blur flex items-center justify-center"><span class="text-3xl md:text-4xl">📐</span>
+       </div>
+       <div>
+        <p id="school-name" class="text-indigo-200 text-sm md:text-base font-heading font-medium tracking-wide">SMK NEGERI 1 WOYLA</p>
+        <h1 id="page-title" class="text-white text-2xl md:text-4xl font-heading font-bold mt-1">Komposisi Fungsi</h1>
+        <p class="text-indigo-300 text-sm mt-1">Matematika Kelas XI SMK</p>
+       </div>
+      </div>
+      <nav class="flex gap-6 text-sm font-heading"><a href="#materi" class="nav-link text-white/80 hover:text-white transition-colors">Materi</a> <a href="#contoh" class="nav-link text-white/80 hover:text-white transition-colors">Contoh</a> <a href="#trik" class="nav-link text-white/80 hover:text-white transition-colors">Trik</a> <a href="#kuis" class="nav-link text-white/80 hover:text-white transition-colors">Kuis</a>
+      </nav>
+     </div>
+    </div>
+   </header><!-- Main Content -->
+   <main class="max-w-6xl mx-auto px-4 py-8 md:py-12"><!-- Pengenalan -->
+    <section id="materi" class="mb-12">
+     <div class="card-hover rounded-3xl p-6 md:p-10 shadow-xl" style="background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);">
+      <div class="flex items-center gap-3 mb-6"><span class="text-4xl">🎯</span>
+       <h2 class="text-2xl md:text-3xl font-heading font-bold" style="color: #1e1b4b;">Apa itu Komposisi Fungsi?</h2>
+      </div>
+      <div class="space-y-6 text-lg leading-relaxed" style="color: #334155;">
+       <p>Bayangkan kamu sedang membuat kopi di pagi hari. Pertama, kamu <strong>memasak air</strong> (fungsi pertama), lalu kamu <strong>menyeduh kopi dengan air panas itu</strong> (fungsi kedua). Hasil akhirnya adalah kopi yang siap diminum!</p>
+       <div class="p-6 rounded-2xl border-2 border-indigo-100" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);">
+        <p class="font-heading font-semibold text-xl mb-3" style="color: #4338ca;">💡 Definisi Sederhana</p>
+        <p><strong>Komposisi fungsi</strong> adalah menggabungkan dua fungsi atau lebih, di mana <strong>hasil dari fungsi pertama menjadi input untuk fungsi kedua</strong>.</p>
+       </div>
+       <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="p-6 rounded-2xl" style="background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%); border: 2px solid #d8b4fe;">
+         <p class="font-heading font-bold text-lg mb-2" style="color: #7c3aed;">📝 Notasi Matematika</p>
+         <p class="text-2xl font-heading font-bold text-center py-4" style="color: #5b21b6;">(f ∘ g)(x) = f(g(x))</p>
+         <p class="text-sm" style="color: #6b7280;">Dibaca: "f komposisi g dari x" atau "f bulat g dari x"</p>
+        </div>
+        <div class="p-6 rounded-2xl" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border: 2px solid #6ee7b7;">
+         <p class="font-heading font-bold text-lg mb-2" style="color: #059669;">🔄 Cara Kerja</p>
+         <ol class="list-decimal list-inside space-y-2 text-base">
+          <li>Hitung g(x) terlebih dahulu</li>
+          <li>Masukkan hasil g(x) ke dalam f</li>
+          <li>Hitung f(hasil g(x))</li>
+         </ol>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Contoh Kehidupan Sehari-hari -->
+    <section class="mb-12">
+     <div class="card-hover rounded-3xl p-6 md:p-10 shadow-xl" style="background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);">
+      <div class="flex items-center gap-3 mb-6"><span class="text-4xl">🌍</span>
+       <h2 class="text-2xl md:text-3xl font-heading font-bold" style="color: #1e1b4b;">Komposisi Fungsi dalam Kehidupan Sehari-hari</h2>
+      </div>
+      <div class="grid gap-6"><!-- Contoh 1: Belanja -->
+       <div class="p-6 rounded-2xl border-l-4" style="border-color: #f59e0b; background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);">
+        <div class="flex items-start gap-4"><span class="text-5xl">🛒</span>
+         <div>
+          <h3 class="font-heading font-bold text-xl mb-3" style="color: #92400e;">Contoh 1: Diskon Belanja</h3>
+          <p class="mb-4" style="color: #78350f;">Sebuah toko memberikan <strong>diskon 20%</strong> untuk semua barang. Setelah diskon, ada <strong>potongan tambahan Rp50.000</strong> untuk pembelian di atas Rp200.000.</p>
+          <div class="bg-white/70 p-4 rounded-xl space-y-2">
+           <p><strong>Fungsi diskon:</strong> f(x) = 0,8x (harga setelah diskon 20%)</p>
+           <p><strong>Fungsi potongan:</strong> g(x) = x - 50.000</p>
+           <p class="pt-2 border-t border-amber-200"><strong>Komposisi:</strong> (g ∘ f)(x) = g(f(x)) = g(0,8x) = 0,8x - 50.000</p>
+           <p class="text-sm mt-2 p-2 bg-amber-50 rounded-lg"><strong>💰 Jika harga awal Rp500.000:</strong><br>
+             (g ∘ f)(500.000) = 0,8(500.000) - 50.000 = 400.000 - 50.000 = <strong>Rp350.000</strong></p>
+          </div>
+         </div>
+        </div>
+       </div><!-- Contoh 2: Konversi Suhu -->
+       <div class="p-6 rounded-2xl border-l-4" style="border-color: #3b82f6; background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);">
+        <div class="flex items-start gap-4"><span class="text-5xl">🌡️</span>
+         <div>
+          <h3 class="font-heading font-bold text-xl mb-3" style="color: #1e40af;">Contoh 2: Konversi Suhu</h3>
+          <p class="mb-4" style="color: #1e3a8a;">Mengubah suhu dari Celsius ke Fahrenheit, lalu ke Kelvin relatif.</p>
+          <div class="bg-white/70 p-4 rounded-xl space-y-2">
+           <p><strong>Celsius ke Fahrenheit:</strong> f(C) = (9/5)C + 32</p>
+           <p><strong>Fahrenheit ke Kelvin relatif:</strong> g(F) = F + 459,67</p>
+           <p class="pt-2 border-t border-blue-200"><strong>Komposisi:</strong> (g ∘ f)(C) = (9/5)C + 32 + 459,67 = (9/5)C + 491,67</p>
+          </div>
+         </div>
+        </div>
+       </div><!-- Contoh 3: Gaji -->
+       <div class="p-6 rounded-2xl border-l-4" style="border-color: #10b981; background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);">
+        <div class="flex items-start gap-4"><span class="text-5xl">💼</span>
+         <div>
+          <h3 class="font-heading font-bold text-xl mb-3" style="color: #065f46;">Contoh 3: Perhitungan Gaji</h3>
+          <p class="mb-4" style="color: #064e3b;">Gaji pokok dikalikan jam kerja, lalu dipotong pajak 10%.</p>
+          <div class="bg-white/70 p-4 rounded-xl space-y-2">
+           <p><strong>Gaji kotor:</strong> f(j) = 50.000 × j (j = jam kerja)</p>
+           <p><strong>Setelah pajak:</strong> g(x) = 0,9x</p>
+           <p class="pt-2 border-t border-emerald-200"><strong>Komposisi:</strong> (g ∘ f)(j) = 0,9 × 50.000j = 45.000j</p>
+           <p class="text-sm mt-2 p-2 bg-emerald-50 rounded-lg"><strong>💵 Jika bekerja 40 jam:</strong> Gaji bersih = 45.000 × 40 = <strong>Rp1.800.000</strong></p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Contoh Soal -->
+    <section id="contoh" class="mb-12">
+     <div class="card-hover rounded-3xl p-6 md:p-10 shadow-xl" style="background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);">
+      <div class="flex items-center gap-3 mb-6"><span class="text-4xl">📚</span>
+       <h2 class="text-2xl md:text-3xl font-heading font-bold" style="color: #1e1b4b;">Contoh Soal &amp; Pembahasan</h2>
+      </div>
+      <div class="space-y-6"><!-- Soal Mudah -->
+       <div class="example-card difficulty-easy rounded-2xl p-6">
+        <div class="flex items-center gap-2 mb-4"><span class="px-3 py-1 bg-emerald-500 text-white text-xs font-heading font-bold rounded-full">MUDAH</span> <span class="text-2xl">⭐</span>
+        </div>
+        <div class="accordion"><button class="accordion-trigger w-full text-left" onclick="toggleAccordion(this)">
+          <div class="flex justify-between items-center">
+           <h3 class="font-heading font-bold text-lg" style="color: #065f46;">Soal 1: Komposisi Fungsi Linear</h3>
+           <svg class="rotate-icon w-6 h-6" style="color: #065f46;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+           </svg>
+          </div></button>
+         <div class="mt-4">
+          <p class="mb-4" style="color: #064e3b;">Diketahui f(x) = 2x + 3 dan g(x) = x - 1. Tentukan (f ∘ g)(x)!</p>
+         </div>
+         <div class="accordion-content">
+          <div class="bg-white/80 p-5 rounded-xl mt-4 space-y-3">
+           <p class="font-heading font-semibold" style="color: #047857;">📖 Pembahasan:</p>
+           <div class="space-y-2 pl-4 border-l-2 border-emerald-300">
+            <p><strong>Langkah 1:</strong> (f ∘ g)(x) = f(g(x))</p>
+            <p><strong>Langkah 2:</strong> Substitusi g(x) = x - 1 ke f(x)</p>
+            <p><strong>Langkah 3:</strong> f(x - 1) = 2(x - 1) + 3</p>
+            <p><strong>Langkah 4:</strong> = 2x - 2 + 3</p>
+            <p class="text-lg font-bold pt-2" style="color: #059669;">✅ Jawaban: (f ∘ g)(x) = 2x + 1</p>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Soal Sedang -->
+       <div class="example-card difficulty-medium rounded-2xl p-6">
+        <div class="flex items-center gap-2 mb-4"><span class="px-3 py-1 bg-amber-500 text-white text-xs font-heading font-bold rounded-full">SEDANG</span> <span class="text-2xl">⭐⭐</span>
+        </div>
+        <div class="accordion"><button class="accordion-trigger w-full text-left" onclick="toggleAccordion(this)">
+          <div class="flex justify-between items-center">
+           <h3 class="font-heading font-bold text-lg" style="color: #92400e;">Soal 2: Komposisi dengan Kuadrat</h3>
+           <svg class="rotate-icon w-6 h-6" style="color: #92400e;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+           </svg>
+          </div></button>
+         <div class="mt-4">
+          <p class="mb-4" style="color: #78350f;">Diketahui f(x) = x² dan g(x) = 3x + 2. Tentukan (f ∘ g)(2)!</p>
+         </div>
+         <div class="accordion-content">
+          <div class="bg-white/80 p-5 rounded-xl mt-4 space-y-3">
+           <p class="font-heading font-semibold" style="color: #b45309;">📖 Pembahasan:</p>
+           <div class="space-y-2 pl-4 border-l-2 border-amber-300">
+            <p><strong>Langkah 1:</strong> Hitung g(2) terlebih dahulu</p>
+            <p class="pl-4">g(2) = 3(2) + 2 = 6 + 2 = 8</p>
+            <p><strong>Langkah 2:</strong> Masukkan hasil ke f(x)</p>
+            <p class="pl-4">f(g(2)) = f(8) = 8² = 64</p>
+            <p class="text-lg font-bold pt-2" style="color: #d97706;">✅ Jawaban: (f ∘ g)(2) = 64</p>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Soal Sedang 2 -->
+       <div class="example-card difficulty-medium rounded-2xl p-6">
+        <div class="flex items-center gap-2 mb-4"><span class="px-3 py-1 bg-amber-500 text-white text-xs font-heading font-bold rounded-full">SEDANG</span> <span class="text-2xl">⭐⭐</span>
+        </div>
+        <div class="accordion"><button class="accordion-trigger w-full text-left" onclick="toggleAccordion(this)">
+          <div class="flex justify-between items-center">
+           <h3 class="font-heading font-bold text-lg" style="color: #92400e;">Soal 3: Menentukan Fungsi g(x)</h3>
+           <svg class="rotate-icon w-6 h-6" style="color: #92400e;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+           </svg>
+          </div></button>
+         <div class="mt-4">
+          <p class="mb-4" style="color: #78350f;">Jika f(x) = 2x - 1 dan (f ∘ g)(x) = 4x + 5, tentukan g(x)!</p>
+         </div>
+         <div class="accordion-content">
+          <div class="bg-white/80 p-5 rounded-xl mt-4 space-y-3">
+           <p class="font-heading font-semibold" style="color: #b45309;">📖 Pembahasan:</p>
+           <div class="space-y-2 pl-4 border-l-2 border-amber-300">
+            <p><strong>Langkah 1:</strong> (f ∘ g)(x) = f(g(x)) = 4x + 5</p>
+            <p><strong>Langkah 2:</strong> Karena f(x) = 2x - 1, maka f(g(x)) = 2·g(x) - 1</p>
+            <p><strong>Langkah 3:</strong> 2·g(x) - 1 = 4x + 5</p>
+            <p><strong>Langkah 4:</strong> 2·g(x) = 4x + 6</p>
+            <p><strong>Langkah 5:</strong> g(x) = (4x + 6)/2 = 2x + 3</p>
+            <p class="text-lg font-bold pt-2" style="color: #d97706;">✅ Jawaban: g(x) = 2x + 3</p>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Soal Sulit -->
+       <div class="example-card difficulty-hard rounded-2xl p-6">
+        <div class="flex items-center gap-2 mb-4"><span class="px-3 py-1 bg-red-500 text-white text-xs font-heading font-bold rounded-full">SULIT</span> <span class="text-2xl">⭐⭐⭐</span>
+        </div>
+        <div class="accordion"><button class="accordion-trigger w-full text-left" onclick="toggleAccordion(this)">
+          <div class="flex justify-between items-center">
+           <h3 class="font-heading font-bold text-lg" style="color: #991b1b;">Soal 4: Komposisi Fungsi Pecahan</h3>
+           <svg class="rotate-icon w-6 h-6" style="color: #991b1b;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+           </svg>
+          </div></button>
+         <div class="mt-4">
+          <p class="mb-4" style="color: #7f1d1d;">Diketahui f(x) = (x + 1)/(x - 1) dan g(x) = 2x. Tentukan (f ∘ g)(x) dan domain-nya!</p>
+         </div>
+         <div class="accordion-content">
+          <div class="bg-white/80 p-5 rounded-xl mt-4 space-y-3">
+           <p class="font-heading font-semibold" style="color: #dc2626;">📖 Pembahasan:</p>
+           <div class="space-y-2 pl-4 border-l-2 border-red-300">
+            <p><strong>Langkah 1:</strong> (f ∘ g)(x) = f(g(x)) = f(2x)</p>
+            <p><strong>Langkah 2:</strong> Substitusi 2x ke f(x)</p>
+            <p class="pl-4">f(2x) = (2x + 1)/(2x - 1)</p>
+            <p><strong>Langkah 3:</strong> Tentukan domain (penyebut ≠ 0)</p>
+            <p class="pl-4">2x - 1 ≠ 0 → x ≠ 1/2</p>
+            <p class="text-lg font-bold pt-2" style="color: #dc2626;">✅ Jawaban: (f ∘ g)(x) = (2x + 1)/(2x - 1), x ≠ 1/2</p>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Soal Sulit 2 -->
+       <div class="example-card difficulty-hard rounded-2xl p-6">
+        <div class="flex items-center gap-2 mb-4"><span class="px-3 py-1 bg-red-500 text-white text-xs font-heading font-bold rounded-full">SULIT</span> <span class="text-2xl">⭐⭐⭐</span>
+        </div>
+        <div class="accordion"><button class="accordion-trigger w-full text-left" onclick="toggleAccordion(this)">
+          <div class="flex justify-between items-center">
+           <h3 class="font-heading font-bold text-lg" style="color: #991b1b;">Soal 5: Komposisi Tiga Fungsi</h3>
+           <svg class="rotate-icon w-6 h-6" style="color: #991b1b;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+           </svg>
+          </div></button>
+         <div class="mt-4">
+          <p class="mb-4" style="color: #7f1d1d;">Diketahui f(x) = x + 1, g(x) = 2x, dan h(x) = x². Tentukan ((f ∘ g) ∘ h)(3)!</p>
+         </div>
+         <div class="accordion-content">
+          <div class="bg-white/80 p-5 rounded-xl mt-4 space-y-3">
+           <p class="font-heading font-semibold" style="color: #dc2626;">📖 Pembahasan:</p>
+           <div class="space-y-2 pl-4 border-l-2 border-red-300">
+            <p><strong>Langkah 1:</strong> Hitung h(3) = 3² = 9</p>
+            <p><strong>Langkah 2:</strong> Hitung g(h(3)) = g(9) = 2(9) = 18</p>
+            <p><strong>Langkah 3:</strong> Hitung f(g(h(3))) = f(18) = 18 + 1 = 19</p>
+            <p class="text-lg font-bold pt-2" style="color: #dc2626;">✅ Jawaban: ((f ∘ g) ∘ h)(3) = 19</p>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Trik Menjawab Soal -->
+    <section id="trik" class="mb-12">
+     <div class="card-hover rounded-3xl p-6 md:p-10 shadow-xl" style="background: linear-gradient(135deg, #fdf4ff 0%, #fae8ff 100%);">
+      <div class="flex items-center gap-3 mb-6"><span class="text-4xl">🚀</span>
+       <h2 class="text-2xl md:text-3xl font-heading font-bold" style="color: #701a75;">Trik Jitu Menjawab Soal</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+       <div class="bg-white/70 p-6 rounded-2xl border-2 border-fuchsia-200">
+        <div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 bg-fuchsia-500 text-white rounded-full flex items-center justify-center font-heading font-bold">1</span>
+         <h3 class="font-heading font-bold text-lg" style="color: #86198f;">Pahami Urutan</h3>
+        </div>
+        <p style="color: #4a044e;">(f ∘ g)(x) artinya <strong>kerjakan g(x) DULU</strong>, baru masukkan hasilnya ke f. Ingat: dari kanan ke kiri!</p>
+        <div class="mt-3 p-3 bg-fuchsia-50 rounded-lg text-sm"><strong>🎯 Rumus Cepat:</strong> f ∘ g = f(g(x)) → g dihitung duluan!
+        </div>
+       </div>
+       <div class="bg-white/70 p-6 rounded-2xl border-2 border-fuchsia-200">
+        <div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 bg-fuchsia-500 text-white rounded-full flex items-center justify-center font-heading font-bold">2</span>
+         <h3 class="font-heading font-bold text-lg" style="color: #86198f;">Substitusi Langsung</h3>
+        </div>
+        <p style="color: #4a044e;">Ganti setiap <strong>"x"</strong> di fungsi luar dengan <strong>seluruh fungsi dalam</strong>. Jangan lupa tanda kurung!</p>
+        <div class="mt-3 p-3 bg-fuchsia-50 rounded-lg text-sm"><strong>🎯 Contoh:</strong> f(x)=2x+1, g(x)=x-3 → f(g(x))=2(x-3)+1
+        </div>
+       </div>
+       <div class="bg-white/70 p-6 rounded-2xl border-2 border-fuchsia-200">
+        <div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 bg-fuchsia-500 text-white rounded-full flex items-center justify-center font-heading font-bold">3</span>
+         <h3 class="font-heading font-bold text-lg" style="color: #86198f;">Cek Domain</h3>
+        </div>
+        <p style="color: #4a044e;">Untuk fungsi pecahan, pastikan <strong>penyebut ≠ 0</strong>. Untuk akar, pastikan <strong>di dalam akar ≥ 0</strong>.</p>
+        <div class="mt-3 p-3 bg-fuchsia-50 rounded-lg text-sm"><strong>🎯 Tips:</strong> Tulis syarat domain di akhir jawaban!
+        </div>
+       </div>
+       <div class="bg-white/70 p-6 rounded-2xl border-2 border-fuchsia-200">
+        <div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 bg-fuchsia-500 text-white rounded-full flex items-center justify-center font-heading font-bold">4</span>
+         <h3 class="font-heading font-bold text-lg" style="color: #86198f;">Balik Rumus</h3>
+        </div>
+        <p style="color: #4a044e;">Jika mencari g(x) dari (f ∘ g)(x), <strong>gunakan invers</strong> atau <strong>samakan bentuk</strong> fungsi f.</p>
+        <div class="mt-3 p-3 bg-fuchsia-50 rounded-lg text-sm"><strong>🎯 Strategi:</strong> f(g(x))=hasil → g(x) = f⁻¹(hasil)
+        </div>
+       </div>
+       <div class="bg-white/70 p-6 rounded-2xl border-2 border-fuchsia-200">
+        <div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 bg-fuchsia-500 text-white rounded-full flex items-center justify-center font-heading font-bold">5</span>
+         <h3 class="font-heading font-bold text-lg" style="color: #86198f;">Verifikasi Jawaban</h3>
+        </div>
+        <p style="color: #4a044e;">Substitusi angka sederhana (0, 1, 2) ke jawaban akhir dan cek dengan cara manual.</p>
+        <div class="mt-3 p-3 bg-fuchsia-50 rounded-lg text-sm"><strong>🎯 Cek:</strong> Jika (f∘g)(1)=5, hitung manual: g(1)→f(hasil)=5?
+        </div>
+       </div>
+       <div class="bg-white/70 p-6 rounded-2xl border-2 border-fuchsia-200">
+        <div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 bg-fuchsia-500 text-white rounded-full flex items-center justify-center font-heading font-bold">6</span>
+         <h3 class="font-heading font-bold text-lg" style="color: #86198f;">Ingat Sifat Penting</h3>
+        </div>
+        <p style="color: #4a044e;"><strong>(f ∘ g) ≠ (g ∘ f)</strong> pada umumnya! Urutan sangat penting dalam komposisi fungsi.</p>
+        <div class="mt-3 p-3 bg-fuchsia-50 rounded-lg text-sm"><strong>🎯 Pengecualian:</strong> f∘g = g∘f hanya untuk kasus khusus!
+        </div>
+       </div>
+      </div><!-- Formula Penting -->
+      <div class="mt-8 p-6 rounded-2xl" style="background: linear-gradient(135deg, #581c87 0%, #7c3aed 100%);">
+       <h3 class="font-heading font-bold text-xl text-white mb-4">📋 Rumus Penting yang Harus Diingat</h3>
+       <div class="grid md:grid-cols-3 gap-4">
+        <div class="bg-white/20 backdrop-blur p-4 rounded-xl text-white text-center">
+         <p class="text-2xl font-heading font-bold">(f ∘ g)(x)</p>
+         <p class="text-sm mt-2">= f(g(x))</p>
+        </div>
+        <div class="bg-white/20 backdrop-blur p-4 rounded-xl text-white text-center">
+         <p class="text-2xl font-heading font-bold">(g ∘ f)(x)</p>
+         <p class="text-sm mt-2">= g(f(x))</p>
+        </div>
+        <div class="bg-white/20 backdrop-blur p-4 rounded-xl text-white text-center">
+         <p class="text-2xl font-heading font-bold">(f ∘ f)(x)</p>
+         <p class="text-sm mt-2">= f(f(x))</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Tombol Kuis -->
+    <section id="kuis" class="mb-12">
+     <div class="card-hover rounded-3xl p-8 md:p-12 text-center shadow-xl" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);"><span class="text-6xl mb-4 block">🎮</span>
+      <h2 class="text-2xl md:text-3xl font-heading font-bold text-white mb-4">Siap Menguji Pemahamanmu?</h2>
+      <p class="text-indigo-200 text-lg mb-8 max-w-xl mx-auto">Setelah mempelajari materi di atas, saatnya menguji kemampuanmu dengan mengerjakan kuis interaktif!</p><a href="https://atengtransani.github.io/mtk/komposisi-fungsi.html" target="_blank" rel="noopener noreferrer" class="pulse-btn inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-heading font-bold text-lg transition-all hover:scale-105" style="background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); color: white; box-shadow: 0 10px 40px rgba(245, 158, 11, 0.4);"> <span>🚀</span> <span>MULAI KUIS SEKARANG</span>
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+       </svg></a>
+      <p class="text-indigo-300 text-sm mt-6">💡 Tips: Buka di tab baru untuk mengerjakan kuis</p>
+     </div>
+    </section>
+   </main><!-- Footer -->
+   <footer id="footer-section" class="py-8 px-4" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);">
+    <div class="max-w-6xl mx-auto text-center">
+     <div class="flex items-center justify-center gap-3 mb-4"><span class="text-3xl">📐</span>
+      <p class="font-heading font-bold text-white text-lg">Komposisi Fungsi - Matematika SMK</p>
+     </div>
+     <p class="text-indigo-200 text-sm mb-2">SMK Negeri 1 Woyla | Kelas XI</p>
+     <p id="footer-credit" class="text-indigo-300 text-sm font-heading">by @naslul amali</p>
+     <div class="mt-6 pt-6 border-t border-indigo-800/50">
+      <p class="text-indigo-400 text-xs">© 2024 | Dibuat dengan ❤️ untuk pembelajaran matematika</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      page_title: 'Komposisi Fungsi',
+      school_name: 'SMK NEGERI 1 WOYLA',
+      footer_credit: 'by @naslul amali',
+      background_color: '#f8fafc',
+      surface_color: '#ffffff',
+      text_color: '#334155',
+      primary_action_color: '#4338ca',
+      secondary_action_color: '#7c3aed'
+    };
+
+    // Toggle accordion functionality
+    function toggleAccordion(button) {
+      const accordion = button.closest('.accordion');
+      const content = accordion.querySelector('.accordion-content');
+      const icon = accordion.querySelector('.rotate-icon');
+      
+      content.classList.toggle('open');
+      icon.classList.toggle('open');
+    }
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Element SDK initialization
+    async function onConfigChange(config) {
+      // Update page title
+      const titleEl = document.getElementById('page-title');
+      if (titleEl) {
+        titleEl.textContent = config.page_title || defaultConfig.page_title;
+      }
+
+      // Update school name
+      const schoolEl = document.getElementById('school-name');
+      if (schoolEl) {
+        schoolEl.textContent = config.school_name || defaultConfig.school_name;
+      }
+
+      // Update footer credit
+      const footerEl = document.getElementById('footer-credit');
+      if (footerEl) {
+        footerEl.textContent = config.footer_credit || defaultConfig.footer_credit;
+      }
+
+      // Apply colors
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+      const appWrapper = document.getElementById('app-wrapper');
+      if (appWrapper) {
+        appWrapper.style.background = `linear-gradient(180deg, ${bgColor} 0%, #e2e8f0 100%)`;
+      }
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => {
+              config.primary_action_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+            set: (value) => {
+              config.secondary_action_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['page_title', config.page_title || defaultConfig.page_title],
+        ['school_name', config.school_name || defaultConfig.school_name],
+        ['footer_credit', config.footer_credit || defaultConfig.footer_credit]
+      ]);
+    }
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    } else {
+      onConfigChange(defaultConfig);
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c55f939102240b6',t:'MTc2OTY2MDgwOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
